@@ -6,3 +6,5 @@ reports/*.json
 reports/*.log
 
 reports/*.txt
+
+reports/*.html

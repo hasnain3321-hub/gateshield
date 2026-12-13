@@ -2,34 +2,198 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GateShield Security Lab</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GateShield | DevSecOps Dashboard</title>
+
 <style>
-body {
-    background: #0f172a;
-    color: white;
-    font-family: Arial, sans-serif;
-    text-align: center;
-    padding: 80px 20px;
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080f1e;color:#e2e8f0;
+ font-family:Arial,sans-serif;
 }
-.card {
-    max-width: 650px;
-    margin: auto;
-    padding: 35px;
-    background: #1e293b;
-    border-radius: 16px;
+main{max-width:1350px;margin:auto;padding:30px}
+header{
+ display:flex;justify-content:space-between;
+ align-items:center;border-bottom:1px solid #263449;
+ padding-bottom:20px;margin-bottom:24px;
 }
-h1 { color: #38bdf8; }
+h1{font-size:32px;margin:0;color:#f8fafc}
+h2{font-size:18px;margin:0 0 22px}
+p{color:#94a3b8}
+.green{color:#34d399}
+.red{color:#f87171}
+.orange{color:#fbbf24}
+.badge{
+ background:#064e3b;color:#6ee7b7;
+ padding:10px 18px;border-radius:8px;
+ font-size:13px;font-weight:bold;
+}
+.metrics{
+ display:grid;grid-template-columns:repeat(4,1fr);
+ gap:16px;margin-bottom:20px;
+}
+.card{
+ background:#111c2e;border:1px solid #263449;
+ border-radius:12px;padding:22px;
+}
+.label{font-size:12px;color:#94a3b8;letter-spacing:1px}
+.number{font-size:36px;font-weight:bold;margin:14px 0}
+.columns{
+ display:grid;grid-template-columns:1.3fr 1fr;
+ gap:18px;margin-bottom:20px;
+}
+.bar{
+ background:#263449;height:20px;
+ border-radius:5px;overflow:hidden;margin:10px 0 22px;
+}
+.fill{height:100%;border-radius:5px}
+.stage{
+ display:flex;justify-content:space-between;
+ padding:15px 0;border-bottom:1px solid #263449;
+ font-size:14px;
+}
+table{width:100%;border-collapse:collapse}
+td,th{
+ text-align:left;padding:13px 8px;
+ border-bottom:1px solid #263449;
+}
+th{color:#94a3b8;font-size:12px}
+.tech span{
+ display:inline-block;background:#1e293b;
+ padding:8px 12px;margin:4px;border-radius:6px;
+ font-size:12px;
+}
+footer{text-align:center;padding:24px;color:#94a3b8;font-size:13px}
+a{color:#34d399;text-decoration:none}
+@media(max-width:800px){
+ .metrics{grid-template-columns:repeat(2,1fr)}
+ .columns{grid-template-columns:1fr}
+ main{padding:15px}
+}
 </style>
 </head>
+
 <body>
-<div class="card">
-<h1>GateShield</h1>
-<h2>Automated Container Security Gate</h2>
-<p>DevSecOps Security Testing Laboratory</p>
-<p>Docker | Jenkins | Trivy | Git</p>
-<p>Engineer: Syed Muhammad Hasnain Abbas Naqvi</p>
-<p>Version: 0.1 - Security Testing Baseline</p>
+<main>
+
+<header>
+<div>
+<h1><span class="green">⬡</span> GateShield</h1>
+<p>Automated Container Security Intelligence</p>
 </div>
+<div class="badge">SECURITY POLICY PASSED</div>
+</header>
+
+<p>DEVSECOPS / SECURITY OVERVIEW / v0.3</p>
+
+<section class="metrics">
+<div class="card">
+<div class="label">INITIAL FINDINGS</div>
+<div class="number red">341</div>
+HIGH + CRITICAL
+</div>
+
+<div class="card">
+<div class="label">CURRENT FINDINGS</div>
+<div class="number green">0</div>
+HIGH + CRITICAL
+</div>
+
+<div class="card">
+<div class="label">FINDINGS REDUCTION</div>
+<div class="number green">100%</div>
+Verified remediation
+</div>
+
+<div class="card">
+<div class="label">JENKINS BUILD</div>
+<div class="number green" style="font-size:27px">SUCCESS</div>
+Release approved
+</div>
+</section>
+
+<section class="columns">
+
+<div class="card">
+<h2>Vulnerability Remediation</h2>
+
+v0.1 — Original Image
+<strong class="red" style="float:right">341</strong>
+<div class="bar">
+<div class="fill" style="width:100%;background:#ef4444"></div>
+</div>
+
+v0.2 — Alpine Migration
+<strong class="orange" style="float:right">3</strong>
+<div class="bar">
+<div class="fill" style="width:0.88%;background:#f59e0b"></div>
+</div>
+
+v0.3 — Security Patching
+<strong class="green" style="float:right">0</strong>
+<div class="bar"></div>
+
+<table>
+<tr><th>VERSION</th><th>HIGH</th><th>CRITICAL</th><th>TOTAL</th></tr>
+<tr><td>v0.1</td><td>308</td><td>33</td><td class="red">341</td></tr>
+<tr><td>v0.2</td><td>3</td><td>0</td><td class="orange">3</td></tr>
+<tr><td>v0.3</td><td>0</td><td>0</td><td class="green">0</td></tr>
+</table>
+</div>
+
+<div class="card">
+<h2>Jenkins CI/CD Pipeline</h2>
+<div class="stage">01. GitHub Checkout <b class="green">PASSED</b></div>
+<div class="stage">02. Validation <b class="green">PASSED</b></div>
+<div class="stage">03. Docker Build <b class="green">PASSED</b></div>
+<div class="stage">04. Trivy Security Gate <b class="green">PASSED</b></div>
+<div class="stage">05. Release Approval <b class="green">PASSED</b></div>
+<p>Verified commit: 6852a26</p>
+<p>Last verified: 14 December 2026</p>
+</div>
+
+</section>
+
+<section class="columns">
+
+<div class="card">
+<h2>Container Optimization</h2>
+<div class="number">213 MB → 103 MB</div>
+<p class="green">51.64% lower reported image disk usage</p>
+</div>
+
+<div class="card">
+<h2>Security Gate Policy</h2>
+<div class="stage">Vulnerable image <b class="red">BLOCKED / 42</b></div>
+<div class="stage">Patched image <b class="green">PASSED / 0</b></div>
+<div class="stage">Scanner failure <b class="orange">BLOCK RELEASE</b></div>
+</div>
+
+</section>
+
+<div class="card tech">
+<h2>Technology Stack</h2>
+<span>Linux</span>
+<span>Bash</span>
+<span>Docker</span>
+<span>Jenkins</span>
+<span>Trivy</span>
+<span>GitHub</span>
+<span>Python</span>
+<span>Nginx</span>
+<span>Alpine Linux</span>
+</div>
+
+<footer>
+<p>Historical verified results — not live monitoring.</p>
+<p>Zero HIGH/CRITICAL findings do not guarantee complete security.</p>
+<strong>Developed by Syed Muhammad Hasnain Abbas Naqvi</strong>
+<p>100 Days DevOps Academy | Day 37</p>
+<a href="https://github.com/hasnain3321-hub/gateshield">
+View GitHub Repository
+</a>
+</footer>
+
+</main>
 </body>
 </html>
