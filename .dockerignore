@@ -1,0 +1,9 @@
+.git
+reports
+docs
+scripts
+Jenkinsfile
+.trivy-image
+.env
+*.pem
+*.key
